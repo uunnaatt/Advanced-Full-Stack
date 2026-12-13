@@ -21,7 +21,12 @@ Route::middleware('guest')->group(function () {
 
 // Authenticated users only: courses, students & logout
 Route::middleware('auth')->group(function () {
+    // Search/data routes must come before the resource routes, otherwise
+    // /courses/search and /students/data would match /courses/{course} and /students/{student}.
+    Route::get('/students/data', [StudentController::class, 'data'])->name('students.data');
     Route::resource('students', StudentController::class);
+
+    Route::get('/courses/search', [CourseController::class, 'search'])->name('courses.search');
     Route::resource('courses', CourseController::class);
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

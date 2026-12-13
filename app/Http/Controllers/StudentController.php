@@ -8,10 +8,48 @@ use Illuminate\Validation\Rule;
 
 class StudentController extends Controller
 {
+    private const PER_PAGE = 10;
+
+    // Only returns the page; the students are loaded by JavaScript from data().
     public function index()
     {
-        return view('student.list', [
-            'students' => Student::all(),
+        return view('student.list');
+    }
+
+    public function data(Request $request)
+    {
+        // Get the search term and the requested page from the request.
+        $search = trim((string) $request->query('search', ''));
+        $page = max(1, (int) $request->query('page', 1));
+
+        // Create a Student query.
+        $query = Student::query();
+
+        // Apply the search condition if a search term exists.
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('email', 'like', "%{$search}%");
+            });
+        }
+
+        // Work out the last page from the total and the page size.
+        $total = (clone $query)->count();
+        $lastPage = max(1, (int) ceil($total / self::PER_PAGE));
+        $page = min($page, $lastPage);
+
+        // Apply pagination using skip() and take().
+        $students = $query->orderBy('id')
+            ->skip(($page - 1) * self::PER_PAGE)
+            ->take(self::PER_PAGE)
+            ->get(['id', 'name', 'email', 'phone']);
+
+        // Return the students and pagination information as JSON.
+        return response()->json([
+            'students'     => $students,
+            'current_page' => $page,
+            'last_page'    => $lastPage,
+            'total'        => $total,
         ]);
     }
 

@@ -41,3 +41,11 @@ th, td { border: 1px solid #cccccc; padding: 8px; text-align: left; }
 .nav-links { display: flex; align-items: center; }
 .navbar .nav-user { color: #d1d5db; margin-left: 20px; font-size: 14px; }
 .navbar .btn-logout { margin-left: 20px; background: #dc2626; }
+
+/* Workshop 5: search & pagination */
+.form-group input[type="search"] { width: 100%; max-width: 400px; padding: 6px; }
+.search-status { min-height: 1.2em; margin: 8px 0 0; color: #555; font-size: 0.9em; }
+.search-status.error { color: #c0392b; font-weight: bold; }
+.pagination { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+.pagination button { padding: 6px 14px; cursor: pointer; }
+.pagination button:disabled { cursor: not-allowed; opacity: 0.5; }
