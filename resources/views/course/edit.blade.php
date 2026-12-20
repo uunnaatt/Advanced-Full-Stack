@@ -3,13 +3,18 @@
 @section('title', 'Edit Course')
 
 @section('content')
-    <h1>Edit Course</h1>
+    <div class="mx-auto w-full md:max-w-2xl">
+        <h1 class="mb-6 text-2xl font-bold text-gray-900 md:text-3xl">Edit Course</h1>
 
-    <form action="{{ route('courses.update', $course) }}" method="POST">
-        @csrf
-        @method('PUT')
-        @include('course._form')
-        <button type="submit" class="btn">Update Course</button>
-        <a href="{{ route('courses.show', $course) }}">Cancel</a>
-    </form>
+        <form action="{{ route('courses.update', $course) }}" method="POST"
+              class="space-y-5 rounded-lg border border-gray-200 bg-white p-4 shadow-sm md:p-6">
+            @csrf
+            @method('PUT')
+            @include('course._form')
+            <div class="flex flex-col gap-3 pt-2 sm:flex-row">
+                <x-button type="submit">Update Course</x-button>
+                <x-button variant="secondary" :href="route('courses.show', $course)">Cancel</x-button>
+            </div>
+        </form>
+    </div>
 @endsection

@@ -1,20 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Home') | Training Institute</title>
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-</head>
-<body>
-    @include('partials.navbar')
-
-    <main class="container">
-        <x-alert />
-        @yield('content')
-    </main>
-
-    @include('partials.footer')
-</body>
-</html>
+{{-- Used by views that @extend a layout. It reuses the shared component so both stay identical. --}}
+<x-layouts.app :title="$__env->yieldContent('title', 'Home')">
+    @yield('content')
+</x-layouts.app>

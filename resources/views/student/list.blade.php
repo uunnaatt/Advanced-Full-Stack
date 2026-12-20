@@ -1,37 +1,47 @@
 <x-layouts.app title="Students">
-    <h1>Students</h1>
-    <a href="{{ route('students.create') }}" class="btn">Create Student</a>
-
-    <div class="form-group" style="margin-top: 16px;">
-        <label for="student-search">Search Students</label>
-        <input
-            type="search"
-            id="student-search"
-            placeholder="Search students..."
-            autocomplete="off"
-        >
-        <p id="student-status" class="search-status" role="status"></p>
+    <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900 md:text-3xl">Students</h1>
+            <p class="mt-1 text-sm text-gray-500">View, search and manage student records.</p>
+        </div>
+        <x-button :href="route('students.create')">Add Student</x-button>
     </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody id="student-table-body">
-            {{-- Students will be loaded using Fetch API --}}
-        </tbody>
-    </table>
+    <div class="rounded-lg border border-gray-200 bg-white shadow-sm">
+        <div class="p-4 md:p-6">
+            <label for="student-search" class="mb-1 block text-sm font-medium text-gray-700">Search Students</label>
+            <input
+                type="search"
+                id="student-search"
+                placeholder="Search students..."
+                autocomplete="off"
+                class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none md:max-w-sm md:text-sm"
+            >
+            <p id="student-status" class="mt-2 min-h-5 text-sm text-gray-500" role="status"></p>
+        </div>
 
-    <div id="student-pagination" class="pagination">
-        <button type="button" id="student-previous" disabled>Previous</button>
-        <span id="student-page">Page 1</span>
-        <button type="button" id="student-next">Next</button>
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[700px] text-left text-sm">
+                <thead class="border-y border-gray-200 bg-gray-100 text-gray-600">
+                    <tr>
+                        <th class="px-4 py-3 font-semibold whitespace-nowrap">ID</th>
+                        <th class="px-4 py-3 font-semibold whitespace-nowrap">Name</th>
+                        <th class="px-4 py-3 font-semibold whitespace-nowrap">Email</th>
+                        <th class="px-4 py-3 font-semibold whitespace-nowrap">Phone</th>
+                        <th class="px-4 py-3 font-semibold whitespace-nowrap">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="student-table-body">
+                    {{-- Students will be loaded using Fetch API --}}
+                </tbody>
+            </table>
+        </div>
+
+        <div id="student-pagination" class="flex items-center justify-between gap-3 p-4 md:justify-end md:px-6">
+            <button type="button" id="student-previous" disabled class="cursor-pointer rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white">Previous</button>
+            <span id="student-page" class="text-sm text-gray-600">Page 1</span>
+            <button type="button" id="student-next" class="cursor-pointer rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white">Next</button>
+        </div>
     </div>
 
     <script>
@@ -99,7 +109,7 @@
                 // Handle a genuine request error.
                 console.error('Loading students failed:', error);
                 studentTableBody.innerHTML =
-                    '<tr><td colspan="5">Students could not be loaded.</td></tr>';
+                    '<tr class="border-b border-gray-200 hover:bg-gray-50"><td class="px-4 py-8 text-center text-gray-500" colspan="5">Students could not be loaded.</td></tr>';
                 setStudentStatus('Could not load students. Please check your connection and try again.', true);
             }
         }
@@ -117,8 +127,8 @@
         function renderStudents(data) {
             if (data.students.length === 0) {
                 return `
-                    <tr>
-                        <td colspan="5">No students found.</td>
+                    <tr class="border-b border-gray-200 hover:bg-gray-50">
+                        <td class="px-4 py-8 text-center text-gray-500" colspan="5">No students found.</td>
                     </tr>
                 `;
             }
@@ -128,14 +138,16 @@
             data.students.forEach(student => {
                 const id = encodeURIComponent(student.id);
                 studentTableRows += `
-                    <tr>
-                        <td>${escapeHtml(student.id)}</td>
-                        <td>${escapeHtml(student.name)}</td>
-                        <td>${escapeHtml(student.email)}</td>
-                        <td>${escapeHtml(student.phone)}</td>
-                        <td>
-                            <a href="/students/${id}">View</a>
-                            <a href="/students/${id}/edit">Edit</a>
+                    <tr class="border-b border-gray-200 hover:bg-gray-50">
+                        <td class="px-4 py-3 whitespace-nowrap">${escapeHtml(student.id)}</td>
+                        <td class="min-w-48 px-4 py-3 font-medium text-gray-900 wrap-anywhere">${escapeHtml(student.name)}</td>
+                        <td class="px-4 py-3 whitespace-nowrap">${escapeHtml(student.email)}</td>
+                        <td class="px-4 py-3 whitespace-nowrap">${escapeHtml(student.phone)}</td>
+                        <td class="px-4 py-3 whitespace-nowrap">
+                            <div class="flex items-center gap-2">
+                                <a href="/students/${id}" class="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100">View</a>
+                                <a href="/students/${id}/edit" class="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100">Edit</a>
+                            </div>
                         </td>
                     </tr>
                 `;
@@ -161,7 +173,8 @@
 
         function setStudentStatus(message, isError = false) {
             studentStatus.textContent = message;
-            studentStatus.classList.toggle('error', isError);
+            studentStatus.classList.toggle('text-red-600', isError);
+            studentStatus.classList.toggle('text-gray-500', !isError);
         }
 
         // Load the first page when the page opens.
